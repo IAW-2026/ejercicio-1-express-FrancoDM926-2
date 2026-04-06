@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Encuesta</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Encuesta</h1>
+
+    <form action="/encuesta" method="POST">
+      <p>¿Cuál es tu lenguaje favorito?</p>
+
+      <select name="lenguaje" required>
+        <option value="">-- Seleccionar --</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="Python">Python</option>
+        <option value="Java">Java</option>
+        <option value="C++">C++</option>
+      </select>
+
+      <br><br>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <br>
+    <a href="/">Volver</a>
+  </div>
+</body>
+</html>

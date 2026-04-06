@@ -20,6 +20,31 @@ app.get('/', (req, res) => {
       <head>
         <title>Inicio</title>
         <link rel="stylesheet" href="/style.css">
+        <style>
+          .boton-encuesta {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+          }
+
+          .boton-encuesta a {
+            text-decoration: none;
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+          }
+
+          .boton-encuesta a:hover {
+            background-color: #0056b3;
+          }
+
+          nav a {
+            margin: 0 10px;
+          }
+        </style>
       </head>
       <body>
         <div class="container">
@@ -31,6 +56,11 @@ app.get('/', (req, res) => {
             <a href="/acerca">Acerca</a>
             <a href="/contacto">Contacto</a>
           </nav>
+        </div>
+
+        <!-- BOTÓN ABAJO -->
+        <div class="boton-encuesta">
+          <a href="/encuesta">Ir a la encuesta</a>
         </div>
       </body>
     </html>
@@ -65,6 +95,33 @@ app.post('/contacto', (req, res) => {
           <p><strong>Nombre:</strong> ${nombre}</p>
           <p><strong>Mensaje:</strong> ${mensaje}</p>
           <a href="/contacto">Volver</a>
+        </div>
+      </body>
+    </html>
+  `);
+});
+
+// Mostrar encuesta
+app.get('/encuesta', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'encuesta.html'));
+});
+
+// Procesar encuesta
+app.post('/encuesta', (req, res) => {
+  const { lenguaje } = req.body;
+
+  res.send(`
+    <html>
+      <head>
+        <title>Resultado</title>
+        <link rel="stylesheet" href="/style.css">
+      </head>
+      <body>
+        <div class="container">
+          <h1>Resultado de la encuesta</h1>
+          <p>Tu lenguaje favorito es:</p>
+          <h2>${lenguaje}</h2>
+          <a href="/encuesta">Volver</a>
         </div>
       </body>
     </html>
