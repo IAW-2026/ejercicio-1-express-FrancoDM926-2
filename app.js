@@ -174,6 +174,30 @@ app.get('/frases', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'frases.html'));
 });
 
+app.get('/saludo', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'saludo.html'));
+});
+
+app.post('/api/saludo', (req, res) => {
+  const { nombre } = req.body;
+
+  if (!nombre || !nombre.trim()) {
+    return res.status(400).json({
+      success: false,
+      message: 'El nombre es obligatorio.'
+    });
+  }
+
+  const saludo = `Hola, ${nombre.trim()}! Qué bueno verte por aquí.`;
+
+  res.json({
+    success: true,
+    message: saludo,
+    nombre: nombre.trim(),
+    timestamp: new Date().toISOString()
+  });
+});
+
 app.get('/api/mensajes', (req, res) => {
   res.json({ mensajes });
 });

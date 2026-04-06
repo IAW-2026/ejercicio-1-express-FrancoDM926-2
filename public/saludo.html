@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Saludo Dinámico</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Saludo sin recarga</h1>
+    <p>Escribe tu nombre y recibe un saludo personalizado al instante.</p>
+
+    <div id="saludo-respuesta" class="mensaje-respuesta" style="display: none;"></div>
+
+    <form id="saludo-form">
+      <input type="text" id="saludo-nombre" name="nombre" placeholder="Tu nombre" required>
+      <button type="submit" id="saludo-submit">Saludar</button>
+    </form>
+
+    <a href="/" class="secondary">Inicio</a>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>

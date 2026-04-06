@@ -124,6 +124,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Manejar saludo dinámico con fetch
+  const saludoForm = document.getElementById('saludo-form');
+  if (saludoForm) {
+    saludoForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const saludoRespuesta = document.getElementById('saludo-respuesta');
+      const submitBtn = document.getElementById('saludo-submit');
+      const nombreInput = document.getElementById('saludo-nombre');
+
+      saludoRespuesta.style.display = 'block';
+      saludoRespuesta.className = 'mensaje-respuesta loading';
+      saludoRespuesta.textContent = 'Enviando nombre...';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+
+      try {
+        const response = await fetch('/api/saludo', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            nombre: nombreInput.value.trim()
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          saludoRespuesta.className = 'mensaje-respuesta success';
+          saludoRespuesta.textContent = data.message;
+          saludoForm.reset();
+        } else {
+          saludoRespuesta.className = 'mensaje-respuesta error';
+          saludoRespuesta.textContent = data.message;
+        }
+      } catch (error) {
+        saludoRespuesta.className = 'mensaje-respuesta error';
+        saludoRespuesta.textContent = 'Error al enviar el nombre. Intenta de nuevo.';
+        console.error('Error:', error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Saludar';
+      }
+    });
+  }
+
   // Manejar generador de frases
   const generarFraseBtn = document.getElementById('generar-frase-btn');
   if (generarFraseBtn) {
