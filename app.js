@@ -4,11 +4,15 @@ const app = express();
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
+/*
 // Ruta raíz
 app.get('/', (req, res) => {
   res.send('Hola mundo!');
 });
+*/
+
+// Servir archivos estáticos desde "public"
+app.use(express.static("public"));
 
 // Middleware básico para manejo de errores
 app.use((err, req, res, next) => {
