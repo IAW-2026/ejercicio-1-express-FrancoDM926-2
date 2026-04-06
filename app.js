@@ -6,13 +6,6 @@ const path = require('path');
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Ruta raíz
-/*
-app.get('/', (req, res) => {
-  res.send('Hola mundo!');
-});
-*/
-
 app.use(express.static("public"));
 // Rutas
 app.get('/', (req, res) => {
@@ -31,6 +24,36 @@ app.get('/contacto', (req, res) => {
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ error: '¡Algo salió mal!' });
+});
+
+// Middleware para leer formularios
+app.use(express.urlencoded({ extended: true }));
+
+// Mostrar formulario
+app.get('/contacto', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'contacto.html'));
+});
+
+// Procesar formulario
+app.post('/contacto', (req, res) => {
+  const { nombre, mensaje } = req.body;
+
+  res.send(`
+    <html>
+      <head>
+        <title>Respuesta</title>
+        <link rel="stylesheet" href="/style.css">
+      </head>
+      <body>
+        <div class="container">
+          <h1>Datos recibidos</h1>
+          <p><strong>Nombre:</strong> ${nombre}</p>
+          <p><strong>Mensaje:</strong> ${mensaje}</p>
+          <a href="/contacto">Volver</a>
+        </div>
+      </body>
+    </html>
+  `);
 });
 
 // Iniciar servidor
