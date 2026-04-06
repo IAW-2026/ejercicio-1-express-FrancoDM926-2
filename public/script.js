@@ -123,4 +123,45 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Manejar generador de frases
+  const generarFraseBtn = document.getElementById('generar-frase-btn');
+  if (generarFraseBtn) {
+    generarFraseBtn.addEventListener('click', async () => {
+      const fraseContainer = document.getElementById('frase-container');
+      const button = document.getElementById('generar-frase-btn');
+
+      // Cambiar estado del botón
+      button.disabled = true;
+      button.textContent = 'Generando...';
+
+      try {
+        const response = await fetch('/frase');
+        const data = await response.json();
+
+        // Mostrar la frase
+        fraseContainer.innerHTML = `
+          <div>
+            <p class="frase-texto">"${data.frase}"</p>
+            <p class="frase-autor">— ${data.autor}</p>
+          </div>
+        `;
+
+        // Animación de entrada
+        fraseContainer.style.animation = 'fadeIn 0.5s ease-in-out';
+
+      } catch (error) {
+        fraseContainer.innerHTML = `
+          <div>
+            <p class="frase-texto" style="color: #dc2626;">Error al cargar la frase. Inténtalo de nuevo.</p>
+          </div>
+        `;
+        console.error('Error cargando frase:', error);
+      } finally {
+        // Restaurar botón
+        button.disabled = false;
+        button.textContent = 'Generar Frase';
+      }
+    });
+  }
 });

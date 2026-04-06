@@ -22,6 +22,34 @@ app.get('/api/contador', (req, res) => {
   res.json({ contador: contadorVisitas });
 });
 
+app.get('/frase', (req, res) => {
+  const frases = [
+    "La vida es lo que pasa mientras haces otros planes.",
+    "El único modo de hacer un gran trabajo es amar lo que haces.",
+    "La creatividad es la inteligencia divirtiéndose.",
+    "El futuro pertenece a quienes creen en la belleza de sus sueños.",
+    "La felicidad no es algo hecho. Viene de tus propias acciones.",
+    "No cuentes los días, haz que los días cuenten.",
+    "La mejor manera de predecir el futuro es creándolo.",
+    "El éxito es ir de fracaso en fracaso sin perder el entusiasmo.",
+    "La vida es 10% lo que te sucede y 90% cómo reaccionas a ello.",
+    "El cambio es la ley de la vida. Aquellos que solo miran al pasado o al presente seguramente perderán el futuro.",
+    "La educación es el arma más poderosa que puedes usar para cambiar el mundo.",
+    "La paciencia es amarga, pero su fruto es dulce.",
+    "El conocimiento habla, pero la sabiduría escucha.",
+    "La simplicidad es la máxima sofisticación.",
+    "Todo lo que puedas imaginar es real."
+  ];
+
+  const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+
+  res.json({
+    frase: fraseAleatoria,
+    autor: "Frases célebres",
+    timestamp: new Date().toISOString()
+  });
+});
+
 app.post('/api/contacto', (req, res) => {
   const { nombre, mensaje } = req.body;
 
@@ -140,6 +168,10 @@ app.get('/mensajes', (req, res) => {
 
 app.get('/productos', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'productos.html'));
+});
+
+app.get('/frases', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'frases.html'));
 });
 
 app.get('/api/mensajes', (req, res) => {
