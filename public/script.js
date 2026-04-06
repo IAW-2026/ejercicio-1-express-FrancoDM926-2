@@ -66,4 +66,61 @@ document.addEventListener('DOMContentLoaded', () => {
         console.error('Error cargando productos:', error);
       });
   }
+
+  // Manejar formulario de contacto con fetch
+  const contactoForm = document.getElementById('contacto-form');
+  if (contactoForm) {
+    contactoForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const mensajeRespuesta = document.getElementById('mensaje-respuesta');
+      const submitBtn = document.getElementById('submit-btn');
+      const nombreInput = document.getElementById('nombre');
+      const mensajeInput = document.getElementById('mensaje');
+
+      // Mostrar mensaje de carga
+      mensajeRespuesta.style.display = 'block';
+      mensajeRespuesta.className = 'mensaje-respuesta loading';
+      mensajeRespuesta.textContent = 'Enviando mensaje...';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+
+      try {
+        const response = await fetch('/api/contacto', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            nombre: nombreInput.value.trim(),
+            mensaje: mensajeInput.value.trim()
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // Mensaje de éxito
+          mensajeRespuesta.className = 'mensaje-respuesta success';
+          mensajeRespuesta.textContent = data.message;
+
+          // Limpiar formulario
+          contactoForm.reset();
+        } else {
+          // Mensaje de error
+          mensajeRespuesta.className = 'mensaje-respuesta error';
+          mensajeRespuesta.textContent = data.message;
+        }
+      } catch (error) {
+        // Error de conexión
+        mensajeRespuesta.className = 'mensaje-respuesta error';
+        mensajeRespuesta.textContent = 'Error al enviar el mensaje. Por favor, intenta de nuevo.';
+        console.error('Error:', error);
+      } finally {
+        // Restaurar botón
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar';
+      }
+    });
+  }
 });

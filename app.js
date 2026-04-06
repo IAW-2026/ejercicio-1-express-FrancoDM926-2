@@ -22,6 +22,26 @@ app.get('/api/contador', (req, res) => {
   res.json({ contador: contadorVisitas });
 });
 
+app.post('/api/contacto', (req, res) => {
+  const { nombre, mensaje } = req.body;
+
+  if (!nombre || !mensaje) {
+    return res.status(400).json({
+      success: false,
+      message: 'Por favor, completa todos los campos.'
+    });
+  }
+
+  // Simular procesamiento del mensaje
+  const respuestaPersonalizada = `¡Gracias ${nombre}! Hemos recibido tu mensaje: "${mensaje}". Te responderemos pronto.`;
+
+  res.json({
+    success: true,
+    message: respuestaPersonalizada,
+    datos: { nombre, mensaje, timestamp: new Date().toISOString() }
+  });
+});
+
 app.get('/api/productos', (req, res) => {
   const productos = [
     {
