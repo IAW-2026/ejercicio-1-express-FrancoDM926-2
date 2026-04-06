@@ -22,6 +22,60 @@ app.get('/api/contador', (req, res) => {
   res.json({ contador: contadorVisitas });
 });
 
+app.get('/api/productos', (req, res) => {
+  const productos = [
+    {
+      id: 1,
+      nombre: "Laptop Gaming Pro",
+      precio: 1299.99,
+      descripcion: "Laptop de alto rendimiento para gaming con procesador Intel i7 y RTX 4070",
+      categoria: "Electrónica",
+      imagen: "https://via.placeholder.com/300x200/6366f1/ffffff?text=Laptop+Gaming"
+    },
+    {
+      id: 2,
+      nombre: "Smartphone Galaxy S24",
+      precio: 899.99,
+      descripcion: "Teléfono inteligente con pantalla AMOLED de 6.8 pulgadas y cámara de 200MP",
+      categoria: "Electrónica",
+      imagen: "https://via.placeholder.com/300x200/10b981/ffffff?text=Galaxy+S24"
+    },
+    {
+      id: 3,
+      nombre: "Auriculares Inalámbricos",
+      precio: 199.99,
+      descripcion: "Auriculares con cancelación de ruido activa y batería de 30 horas",
+      categoria: "Audio",
+      imagen: "https://via.placeholder.com/300x200/f59e0b/ffffff?text=Auriculares"
+    },
+    {
+      id: 4,
+      nombre: "Teclado Mecánico RGB",
+      precio: 149.99,
+      descripcion: "Teclado gaming mecánico con switches Cherry MX y iluminación RGB personalizable",
+      categoria: "Accesorios",
+      imagen: "https://via.placeholder.com/300x200/ef4444/ffffff?text=Teclado+RGB"
+    },
+    {
+      id: 5,
+      nombre: "Monitor 4K UHD",
+      precio: 499.99,
+      descripcion: "Monitor de 27 pulgadas con resolución 4K y tasa de refresco de 144Hz",
+      categoria: "Electrónica",
+      imagen: "https://via.placeholder.com/300x200/8b5cf6/ffffff?text=Monitor+4K"
+    },
+    {
+      id: 6,
+      nombre: "Mouse Gaming Wireless",
+      precio: 79.99,
+      descripcion: "Mouse inalámbrico con sensor óptico de 16000 DPI y batería de 70 horas",
+      categoria: "Accesorios",
+      imagen: "https://via.placeholder.com/300x200/06b6d4/ffffff?text=Mouse+Gaming"
+    }
+  ];
+  res.json(productos);
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Ruta acerca
@@ -62,6 +116,10 @@ app.post('/encuesta', (req, res) => {
 
 app.get('/mensajes', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'mensajes.html'));
+});
+
+app.get('/productos', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'productos.html'));
 });
 
 app.get('/api/mensajes', (req, res) => {

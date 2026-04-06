@@ -41,4 +41,29 @@ document.addEventListener('DOMContentLoaded', () => {
         contadorElement.textContent = 'No se pudo cargar el contador de visitas.';
       });
   }
+
+  const productosContainer = document.getElementById('productos-container');
+  if (productosContainer) {
+    fetch('/api/productos')
+      .then(response => response.json())
+      .then(productos => {
+        productosContainer.innerHTML = productos.map(producto => `
+          <div class="producto-card">
+            <img src="${producto.imagen}" alt="${producto.nombre}" class="producto-imagen">
+            <h3 class="producto-nombre">${producto.nombre}</h3>
+            <p class="producto-precio">$${producto.precio.toFixed(2)}</p>
+            <p class="producto-descripcion">${producto.descripcion}</p>
+            <span class="producto-categoria">${producto.categoria}</span>
+          </div>
+        `).join('');
+      })
+      .catch(error => {
+        productosContainer.innerHTML = `
+          <div class="error">
+            Error al cargar los productos. Por favor, intenta de nuevo más tarde.
+          </div>
+        `;
+        console.error('Error cargando productos:', error);
+      });
+  }
 });
